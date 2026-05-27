@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Grid Layout</title>
+    <style>
+        :root {
+            --gap: 16px;
+            --radius: 18px;
+            --bg: #f4f4f2;
+            --card: #ffffff;
+            --text: #36332f;
+            --muted: #6d6a64;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: radial-gradient(circle at top left, rgba(255,255,255,0.95), rgba(236,236,233,0.9));
+            color: var(--text);
+            font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            line-height: 1.6;
+        }
+
+        .page {
+            width: min(1180px, calc(100% - 32px));
+            margin: 0 auto;
+            padding: 32px 0 60px;
+        }
+
+        .intro {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .intro h1 {
+            margin: 0 0 12px;
+            font-size: clamp(2rem, 3vw, 3.2rem);
+        }
+
+        .intro p {
+            margin: 0 auto;
+            max-width: 700px;
+            color: var(--muted);
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            grid-template-rows: repeat(3, minmax(180px, 1fr));
+            gap: var(--gap);
+        }
+
+        .gallery-item {
+            display: block;
+            overflow: hidden;
+            border-radius: var(--radius);
+            background: #ddd;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.35s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .item-a { grid-column: 1 / 2; grid-row: 1 / 3; }
+        .item-b { grid-column: 2 / 3; grid-row: 1 / 2; }
+        .item-c { grid-column: 3 / 4; grid-row: 1 / 3; }
+        .item-d { grid-column: 2 / 3; grid-row: 2 / 4; }
+        .item-e { grid-column: 1 / 2; grid-row: 3 / 4; }
+        .item-f { grid-column: 3 / 4; grid-row: 3 / 4; }
+
+        .notes {
+            margin-top: 36px;
+            padding: 28px 28px 24px;
+            border-radius: var(--radius);
+            background: var(--card);
+            box-shadow: 0 18px 40px rgba(40, 42, 45, 0.08);
+        }
+
+        .notes h2 {
+            margin: 0 0 14px;
+            font-size: 1.4rem;
+        }
+
+        .notes ul {
+            margin: 0;
+            padding-left: 1.3rem;
+            color: var(--muted);
+        }
+
+        .notes li {
+            margin-bottom: 0.75rem;
+        }
+
+        @media (max-width: 900px) {
+            .gallery {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                grid-template-rows: repeat(4, minmax(170px, 1fr));
+            }
+
+            .item-a { grid-column: 1 / 3; grid-row: 1 / 2; }
+            .item-b { grid-column: 1 / 2; grid-row: 2 / 3; }
+            .item-c { grid-column: 2 / 3; grid-row: 2 / 4; }
+            .item-d { grid-column: 1 / 2; grid-row: 3 / 4; }
+            .item-e { grid-column: 1 / 2; grid-row: 4 / 5; }
+            .item-f { grid-column: 2 / 3; grid-row: 4 / 5; }
+        }
+
+        @media (max-width: 600px) {
+            .gallery {
+                grid-template-columns: 1fr;
+                grid-template-rows: none;
+            }
+
+            .item-a,
+            .item-b,
+            .item-c,
+            .item-d,
+            .item-e,
+            .item-f {
+                grid-column: auto;
+                grid-row: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <section class="intro">
+            <h1>Image Grid Layout</h1>
+            <p>Uma grade responsiva com seis imagens, construída com CSS Grid para imitar o layout do mockup e garantir um visual equilibrado em diferentes larguras.</p>
+        </section>
+
+        <section class="gallery">
+            <a class="gallery-item item-a" href="#">
+                <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80" alt="A foggy beach with a large rock formation in the foreground">
+            </a>
+            <a class="gallery-item item-b" href="#">
+                <img src="https://images.unsplash.com/photo-1519710164239-da123dc03ef4?auto=format&fit=crop&w=1200&q=80" alt="A table topped with plates and bowls of food">
+            </a>
+            <a class="gallery-item item-c" href="#">
+                <img src="https://images.unsplash.com/photo-1494526585095-c41746248156?auto=format&fit=crop&w=1200&q=80" alt="A row of white apartment buildings next to a street">
+            </a>
+            <a class="gallery-item item-d" href="#">
+                <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=900&h=1400&q=80" alt="A living room with a white couch and a round window">
+            </a>
+            <a class="gallery-item item-e" href="#">
+                <img src="https://images.unsplash.com/photo-1472220625704-91e1462799b2?auto=format&fit=crop&w=1200&q=80" alt="A building with a red door and a tree in front of it">
+            </a>
+            <a class="gallery-item item-f" href="#">
+                <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1200&q=80" alt="A view of a beach from the top of a hill">
+            </a>
+        </section>
+
+        <section class="notes">
+            <h2>Instruções</h2>
+            <ul>
+                <li>Use CSS Grid para criar o layout principal da galeria.</li>
+                <li>Distribua as seis imagens em uma composição visual semelhante ao mockup.</li>
+                <li>Garanta responsividade: mude a grade para 2 colunas e depois para 1 coluna em telas menores.</li>
+                <li>Mantenha espaçamento consistente com <code>gap</code> e bordas arredondadas.</li>
+            </ul>
+        </section>
+    </div>
+</body>
+</html>
